@@ -3136,7 +3136,10 @@ function render(){
   renderLoan(r, childrenCount);
   const isTsushin=r.grantIsAnnual;
   const grantLine = (r.kubunCode && r.category!=='riko') ? (isTsushin? `${yen(r.grantMonthly)} <span class="sr">／年</span>` : `${yen(r.grantMonthly)} <span class="sr">／月</span>`)
-                  : (r.category==='riko' ? '0円（理工農系は給付なし）' : '—');
+                  : (r.category==='riko' ? '0円（理工農系は給付なし）' : '0円');
+  // 対象外の見出しは短くし、理由は下の注記（outOfRangeNote）に任せる。制度値の outOfRangeLabel は「支給額算定基準額が…」で始まり、
+  // 受け取る額の話に読めるため（2026-12-11 オーナー指摘）。
+  const kubunHead = r.category==='out' ? '対象外（給付・減免なし）' : r.kubun;
   // 資産2値[B3]: {grant,reduction}
   let asset='';
   if(r.assetOk){
@@ -3174,11 +3177,12 @@ function render(){
   $('result').classList.add('has-result');
   $('result').innerHTML=`${spWarnHtml}
     <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
-      <div class="kubun">${r.kubun}</div><div>${tashi} ${rikoPill} ${asset}</div></div>
-    <div class="statrow" style="margin-top:12px">
-      <div class="stat"><div class="k">支給額算定基準額</div><div class="v">${yen(r.kijungaku)}</div></div>
-      <div class="stat"><div class="k">給付${isTsushin?'年額':'月額'}${r.ratioLabel&&r.category!=='riko'?`（${r.ratioLabel}）`:''}</div><div class="v">${grantLine}</div></div></div>
-    ${redNote}${estNote}${simpleNote}
+      <div class="kubun">${kubunHead}</div><div>${tashi} ${rikoPill} ${asset}</div></div>
+    <div class="statrow" style="margin-top:12px;grid-template-columns:1fr">
+      <div class="stat"><div class="k">受け取れる給付型奨学金（${isTsushin?'年額':'月額'}）${r.ratioLabel&&r.category!=='riko'?`（${r.ratioLabel}）`:''}</div><div class="v">${grantLine}</div></div></div>
+    ${redNote}
+    <div class="notes" style="margin-top:8px">判定に使う数字（支給額算定基準額）：<b>${yen(r.kijungaku)}</b>　※受け取る額ではありません。小さいほど支援が多くなります。</div>
+    ${estNote}${simpleNote}
     <div class="notes" style="margin-top:12px${(r.kubunCode||r.isTashiSetai)?'':';color:var(--ink)'}">
       ${ (r.kubunCode||r.isTashiSetai)
         ? '基準額 ＝ 課税標準額×6% −（市町村民税調整控除＋調整額）を生計維持者合算し100円未満切捨て。市町村民税所得割が非課税なら基準額0円＝第Ⅰ区分。年収からは住民税エンジンで課税標準を推計。'
