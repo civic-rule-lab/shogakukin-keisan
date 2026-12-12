@@ -102,12 +102,13 @@
   .acc[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
   .acc>summary h2,.acc>summary h3{margin:0;padding:0;border:0;font-size:.92rem;font-weight:700;color:var(--ink);letter-spacing:0;line-height:1.5}
   .acc>summary h3{font-size:.88rem}
-  /* 印は質問（h3）の頭にだけ付ける。節の見出し（h2）は印なし＝ふつうの折りたたみ（2026-12-13 オーナー指摘） */
-  .acc>summary h3{display:flex;align-items:flex-start;gap:7px}
-  .acc>summary h3::before{content:"Q";flex:none;color:var(--accent);font-weight:800}
   .guide h2.plain{font-size:.92rem;color:var(--ink);letter-spacing:0;border:0;border-top:1px solid var(--line);margin:0 0 8px;padding:13px 2px 0}
   .acc>.acc-body{padding:2px 2px 12px}
-  .guide-head{font-size:1.05rem;font-weight:700;color:var(--accent);margin:0 0 10px}
+  /* 「制度の説明・よくある質問」の見出し。入力カードの「収入」「進学先」と同じ緑の縦棒を頭に付け、
+     入力欄の中のふつうの折りたたみ（下線つきの文字）と見分けられるようにする（2026-12-13 オーナー指摘） */
+  .guide-head{font-size:1.05rem;font-weight:700;color:var(--accent);letter-spacing:.03em;margin:0 0 10px;display:flex;align-items:flex-start;gap:7px}
+  .guide-head::before{content:"";flex:none;width:5px;height:17px;margin-top:5px;border-radius:3px;background:var(--accent)}
+  .guide-head small{font-weight:400;font-size:.76rem;color:var(--sub);letter-spacing:0}
   .foot ul{margin:4px 0 8px;padding-left:1.15em} .foot li{margin:0 0 3px} .foot b.h{color:var(--ink)}
 </style>
 </head>
@@ -285,7 +286,7 @@
   </div>
 
   <section class="guide" id="guide">
-    <p class="guide-head">制度の説明・よくある質問（タップで開きます）</p>
+    <p class="guide-head"><span>制度の説明・よくある質問 <small>（タップで開きます）</small></span></p>
     <details class="acc"><summary><h2 id="about">このツールで分かること・分からないこと</h2></summary><div class="acc-body">
     <p>このページは、高等教育の修学支援新制度（給付型奨学金と授業料等減免）の<b>支援区分（第Ⅰ〜第Ⅳ区分・多子世帯）</b>を、保護者の年収や家族構成から試算する無料のツールです。高校生・大学生本人と保護者の方のどちらでも使えます。区分が決まると、給付型奨学金の月額の目安、授業料・入学金の減免上限額、さらに貸与型（第一種・第二種）の月額を選んだ場合の返還月額・返還回数・機関保証の保証料の目安まで、同じ画面で確認できます。入力した数値はこの端末内だけで計算し、どこにも送信・保存しません。</p>
     <p>一方で、このツールが判定しないものもあります。学力基準（1年次は高校の評定平均値3.5以上、入試成績が上位2分の1以上、または学修計画書で学修意欲が確認できることなど）、資産基準の実際の審査、在学採用で実際に採用されるかどうか、採用後に毎年行われる適格認定（学業・家計の年次審査）の結果、家計急変採用の可否、大学独自の奨学金や自治体の給付制度は対象外です。学力基準の詳細は<a href="https://www.mext.go.jp/kyufu/university/index.html" target="_blank" rel="noopener">文部科学省「大学生等の皆さんへ」↗</a>にまとまっています。</p>
