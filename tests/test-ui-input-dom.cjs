@@ -113,7 +113,7 @@ const set = (id, v) => { const el = d.getElementById(id); el.value = v; el.dispa
   A('詳細: 4c → 生計維持者1 年収（10）', enter('hh-specific') === 'sup0-salary');
   A('詳細: 年収 → 年齢 → 社会保険料', enter('sup0-salary') === 'sup0-age' && enter('sup0-age') === 'sup0-socialInsurance');
   A('詳細: 社会保険料 → 生計維持者2 年収（閉じた「くわしい入力」は飛ばす）', enter('sup0-socialInsurance') === 'sup1-salary');
-  d.querySelector('#supporters .supporter details').open = true;
+  d.querySelector('#supporters .supporter details.sup-detail').open = true;
   A('詳細: 「くわしい入力」を開けば年金（13）に止まる', enter('sup0-socialInsurance') === 'sup0-pension');
   el = set('sup0-salary', '４５０００００'); el.dispatchEvent(new w.Event('blur'));
   A('詳細: 生計維持者の年収も全角→半角・カンマ', el.value === '4,500,000');
