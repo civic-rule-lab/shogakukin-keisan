@@ -33,8 +33,7 @@
   h1{font-size:1.5rem;font-weight:800;margin:20px 0 36px}
   .lede{color:#3d4652;font-size:.9rem;margin:14px 0 34px}
   .sect{font-size:1.05rem;font-weight:700;color:var(--accent);letter-spacing:.03em;
-    margin:22px 0 8px;padding-bottom:6px;border-bottom:1.5px solid var(--accent-weak);display:flex;align-items:center;gap:7px}
-  .sect::before{content:"";width:5px;height:17px;border-radius:3px;background:var(--accent)}
+    margin:22px 0 8px;padding-bottom:6px;border-bottom:1.5px solid var(--accent-weak)}
   .card{background:var(--card);border:1px solid #a8b2c3;border-radius:var(--radius);
     padding:22px;margin:0 0 22px;box-shadow:0 1px 4px rgba(20,30,45,.07)}
   .modebar{display:flex;gap:6px;background:var(--accent-weak);padding:5px;border-radius:12px;margin-bottom:16px}
@@ -107,14 +106,12 @@
   .acc>summary h3::before{content:"Q";flex:none;color:var(--accent);font-weight:800}
   .guide h2.plain{font-size:.92rem;color:var(--ink);letter-spacing:0;border:0;border-top:1px solid var(--line);margin:0 0 8px;padding:13px 2px 0}
   .acc>.acc-body{padding:2px 2px 12px}
-  /* 「制度の説明・よくある質問」の見出し。入力カードの「収入」「進学先」と同じ緑の縦棒を頭に付け、
-     入力欄の中のふつうの折りたたみ（下線つきの文字）と見分けられるようにする（2026-12-13 オーナー指摘） */
-  .guide-head{font-size:1.05rem;font-weight:700;color:var(--accent);letter-spacing:.03em;margin:0 0 10px;display:flex;align-items:flex-start;gap:7px}
-  .guide-head::before{content:"";flex:none;width:5px;height:17px;margin-top:5px;border-radius:3px;background:var(--accent)}
-  /* 「よくある質問」「出典・更新日」の見出しにも同じ緑の縦棒（2026-12-13 オーナー指摘）。ほかの節の見出しは印なし */
-  .guide h2#faq,.guide h2#sources{display:flex;align-items:flex-start;gap:7px}
-  .guide h2#faq::before,.guide h2#sources::before{content:"";flex:none;width:5px;height:17px;margin-top:3px;border-radius:3px;background:var(--accent)}
-  .guide-head small{font-weight:400;font-size:.76rem;color:var(--sub);letter-spacing:0}
+  /* 「制度の説明・よくある質問」の見出し。印は付けず、色（緑）で見分ける（2026-12-13 オーナー決定） */
+  /* セレクタは .guide p（色・字の大きさを決めている）より強くする。弱いと緑にも大きくもならない（最初の版はそうなっていた） */
+  .guide p.guide-head{font-size:1.05rem;font-weight:700;color:var(--accent);letter-spacing:.03em;line-height:1.5;margin:0 0 10px}
+  /* 「よくある質問」「出典・更新日」の見出しも、印を付けずに色（緑）で見分ける。ほかの節の見出しは黒 */
+  .guide h2#faq,.guide h2#sources{color:var(--accent)}
+  .guide p.guide-head small{font-weight:400;font-size:.76rem;color:var(--sub);letter-spacing:0}
   .foot ul{margin:4px 0 8px;padding-left:1.15em} .foot li{margin:0 0 3px} .foot b.h{color:var(--ink)}
 </style>
 </head>
