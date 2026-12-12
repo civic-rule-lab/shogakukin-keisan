@@ -102,6 +102,9 @@
   .acc[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
   .acc>summary h2,.acc>summary h3{margin:0;padding:0;border:0;font-size:.92rem;font-weight:700;color:var(--ink);letter-spacing:0;line-height:1.5}
   .acc>summary h3{font-size:.88rem}
+  /* 質問の頭に Q（2026-12-13 オーナー決定）。::before なので h3 の文字列（JSON-LD と照合する本文）には入らない */
+  .acc>summary h3{display:flex;align-items:flex-start;gap:7px}
+  .acc>summary h3::before{content:"Q";flex:none;color:var(--accent);font-weight:800}
   .guide h2.plain{font-size:.92rem;color:var(--ink);letter-spacing:0;border:0;border-top:1px solid var(--line);margin:0 0 8px;padding:13px 2px 0}
   .acc>.acc-body{padding:2px 2px 12px}
   /* 「制度の説明・よくある質問」の見出し。入力カードの「収入」「進学先」と同じ緑の縦棒を頭に付け、
