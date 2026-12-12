@@ -62,7 +62,17 @@ A('data-step-end の欄が 1 つ', (html.match(/<(?:input|select)[^>]*\sdata-ste
   const items = [...faqDom.querySelectorAll('#faq-list .faq-item')];
   A('FAQ: 各 Answer.text が画面の h3／p.faq-a の本文と一致',
     items.length === 7 && items.every((it, i) => qs[i] && it.querySelector('h3').textContent === qs[i].name && it.querySelector('p.faq-a').textContent === qs[i].acceptedAnswer.text));
-  A('FAQ: セクション内に input・select・details が無い', !!faqDom.getElementById('faq-list') && faqDom.querySelectorAll('#faq-list input, #faq-list select, #faq-list details').length === 0);
+  // 2026-12-13: FAQ は 1 問ずつ折りたたむ（<details class="acc faq-item">）。本文は HTML に最初から入っており、JSON-LD との一致は上の検査で見る。
+  A('FAQ: セクション内に input・select が無い', !!faqDom.getElementById('faq-list') && faqDom.querySelectorAll('#faq-list input, #faq-list select').length === 0);
+  A('FAQ: 折りたたみは 7 問ぶんだけ（本文が summary の外・details の中にある）',
+    faqDom.querySelectorAll('#faq-list details').length === 7 && items.every(it => it.tagName === 'DETAILS' && !it.querySelector('summary p.faq-a') && !!it.querySelector('summary h3')));
+  // 2026-12-13 オーナー決定: よくある質問の節は開いておき、1 問目だけ答えを出す。2 問目以降とほかの節は閉じる。
+  A('FAQ: 節は開いていて、開いている問いは 1 問目だけ',
+    faqDom.getElementById('faq').closest('details').open && items[0].open && items.slice(1).every(it => !it.open)
+    && [...faqDom.querySelectorAll('#guide > details.acc')].filter(d => d.open).length === 1);
+  A('説明文: h2 は 9 つ。出典以外の 8 節は折りたたみの見出しにあり、出典は折りたたまない',
+    faqDom.querySelectorAll('#guide > details.acc > summary > h2[id]').length === 8 && faqDom.querySelectorAll('#guide h2').length === 9
+    && !faqDom.getElementById('sources').closest('details') && faqDom.querySelectorAll('#guide > ul.src-list').length === 1);
 }
 
 const dom = new JSDOM(html, { runScripts: 'dangerously', pretendToBeVisual: true, url: 'http://localhost/' });
