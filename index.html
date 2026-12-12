@@ -90,12 +90,26 @@
   .op-foot{font-size:.74rem;color:var(--sub);text-align:center;margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
   .op-foot p{margin:0 0 6px} .op-foot a{color:var(--sub)}
   .sr{color:var(--sub);font-size:.8rem}
+  /* 2026-12-13 表示の整理: 注意書きは箇条書き、根拠・説明は折りたたみ（共通ルール ui-rules §4） */
+  .pts{margin:10px 0 0;padding-left:1.15em;font-size:.8rem;color:var(--ink);line-height:1.6}
+  .pts li{margin:0 0 4px} .pts.sub{color:var(--sub);font-size:.78rem}
+  .more{margin-top:8px} .more>summary{font-size:.8rem;padding:4px 0}
+  .acc{margin:0;border-top:1px solid var(--line)} .acc:last-of-type{border-bottom:1px solid var(--line)}
+  .acc>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 2px;text-decoration:none;color:var(--ink)}
+  .acc>summary::-webkit-details-marker{display:none}
+  .acc>summary::after{content:"＋";color:var(--accent);font-weight:700;flex:none}
+  .acc[open]>summary::after{content:"−"}
+  .acc>summary h2,.acc>summary h3{margin:0;padding:0;border:0;font-size:.92rem;font-weight:700;color:var(--ink);letter-spacing:0;line-height:1.5}
+  .acc>summary h3{font-size:.88rem}
+  .acc>.acc-body{padding:2px 2px 12px}
+  .guide-head{font-size:1.05rem;font-weight:700;color:var(--accent);margin:0 0 10px}
+  .foot ul{margin:4px 0 8px;padding-left:1.15em} .foot li{margin:0 0 3px} .foot b.h{color:var(--ink)}
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1 style="text-align:center">奨学金かんたん計算</h1>
-  <p class="lede">高等教育の修学支援新制度の給付型奨学金・授業料減免を親の年収から判定し、第一種・第二種の返還（返済）額をシミュレーションします。令和8年度（2026年度）・全国一律基準。入力はこの端末内だけで計算し、送信・保存しません。</p>
+  <p class="lede">親の年収から、給付型奨学金・授業料減免の目安と、貸与型の返還額を計算します。令和8年度（2026年度）基準。入力は送信・保存しません。</p>
 
   <div class="modebar" role="tablist" aria-label="入力モード">
     <button id="tab-simple" role="tab" aria-selected="true" onclick="setMode('simple')">かんたん判定</button>
@@ -106,16 +120,15 @@
     <div class="sect" style="margin-top:2px">収入</div>
     <div id="pref-row" style="margin:0 0 10px">
       <label for="pref-sel">お住まいの都道府県</label>
-      <div class="hint" style="margin:0 0 6px">協会けんぽの健康保険料率が都道府県で異なるため、社会保険料の自動計算に使います。</div>
+      <div class="hint" style="margin:0 0 6px">社会保険料の自動計算に使います。</div>
       <select id="pref-sel" data-step="1" onchange="render()"><option value="tokyo" selected>東京都</option></select>
     </div>
     <fieldset id="fs-simple">
       <label for="s-inc1">保護者の給与収入（円）</label>
-      <div class="hint" style="margin:0 0 6px">会社員・パート等の給与（額面・税社保を引く前）。社会保険料は都道府県別の料率で実額を自動計算します（協会けんぽ・厚生年金・雇用保険の本人負担）。</div>
-      <div class="hint" style="margin:0 0 6px;color:var(--ink);font-weight:600;font-size:.72rem">注：自営業・個人事業主の方は上の「詳細判定」で入力してください。</div>
+      <div class="hint" style="margin:0 0 6px">額面（税・社会保険料を引く前）。自営業の方は上の「詳細判定」へ。</div>
       <input type="text" id="s-inc1" data-step="2" inputmode="numeric" onblur="normalizeField(this)" placeholder="例）4,000,000">
       <label for="s-inc2">配偶者の給与年収（円）</label>
-      <div class="hint" style="margin:0 0 6px">いない／収入なしは空欄。空欄なら配偶者控除を自動で適用します。</div>
+      <div class="hint" style="margin:0 0 6px">いない・収入なしは空欄。</div>
       <input type="text" id="s-inc2" data-step="3" inputmode="numeric" onblur="normalizeField(this)" placeholder="空欄可">
       <div class="row"><input type="checkbox" id="s-designated"><label for="s-designated">政令指定都市に住んでいる</label></div>
     </fieldset>
@@ -149,11 +162,10 @@
       </details>
     </fieldset>
 
-    <div class="grid2" id="children-block" style="margin-top:6px">
+    <div class="grid2" id="children-block" style="margin-top:6px;grid-template-columns:1fr">
       <div><label for="children">扶養している子の人数</label>
-        <div class="hint" style="margin:0 0 6px">3人以上で「多子世帯」</div>
+        <div class="hint" style="margin:0 0 6px">本人を含む。3人以上で「多子世帯」</div>
         <select id="children" data-step="31"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select>
-        <div class="hint" style="margin:5px 0 0">＊本人を1人と含む</div>
         <div id="children-mismatch" class="hint" style="display:none;margin:6px 0 0;font-weight:600"></div></div>
     </div>
 
@@ -179,7 +191,8 @@
       <div><label for="attend">通学形態</label>
         <select id="attend" data-step="34"><option value="自宅">自宅</option><option value="自宅外">自宅外</option></select></div>
     </div>
-    <div class="sect" style="margin-top:32px">そのほかの条件</div>
+    <details id="other-block" style="margin-top:22px">
+    <summary>そのほかの条件（資産・私立理工農系・生活保護など）</summary>
     <div class="grid2" style="margin-top:8px;margin-bottom:16px">
       <div><label for="assets">資産額（円）</label>
         <div class="hint" style="margin:0 0 6px">預貯金等の合計（任意）</div>
@@ -187,6 +200,7 @@
     </div>
     <div class="row"><input type="checkbox" id="riko"><label for="riko">私立の理工農系（第Ⅳ区分の対象要件）</label></div>
     <div class="row"><input type="checkbox" id="special"><label for="special">生活保護受給・社会的養護の対象（特例額）<span class="hint" style="display:block;font-weight:400">社会的養護＝児童養護施設・里親等の出身。非課税世帯のことではありません</span></label></div>
+    </details>
   </div>
 
   <div class="card result" id="result" aria-live="polite"></div>
@@ -238,100 +252,121 @@
           <input type="text" id="loan-nenshu" data-step="48" data-step-end inputmode="numeric" onblur="normalizeField(this)" oninput="renderLoanSim()" placeholder="例）3,000,000">
         </div>
         <div id="loan-out" style="margin-top:12px"></div>
-        <div class="notes" style="margin-top:12px">
-          ※ 貸与型は<b>返還が必要な借入れ</b>です。返還は貸与終了の翌月から数えて7か月目に始まり、毎月27日に口座振替されます。<br>
-          ※ 入学時特別増額は基準額75,000円以下なら申込可。超える場合は日本政策金融公庫「国の教育ローン」を申し込んで利用できなかった世帯が対象です。振込は入学後のため<b>入学金の納付には使えません</b>。<br>
-          ※ 機関保証を選ぶと保証料が毎月の振込額から差し引かれます（上の「保証制度」で機関保証を選ぶと2026年度採用者の目安表に基づく金額を表示します）。実額は採用時の奨学生証で通知されます。<a href="https://www.jasso.go.jp/shogakukin/oyakudachi/document/simulation.html" target="_blank" rel="noopener">JASSO 貸与・返還シミュレーション ↗</a>も利用できます。
-        </div>
+        <ul class="pts sub" style="margin-top:12px">
+          <li>貸与型は<b>返還が必要な借入れ</b>です。返還は貸与終了の7か月後から、毎月27日の口座振替です。</li>
+          <li>入学時特別増額の振込は入学後です。<b>入学金の納付には使えません</b>。</li>
+          <li>機関保証は、保証料が毎月の振込額から差し引かれます（表示は2026年度採用者の目安）。</li>
+          <li>実額は採用時の奨学生証で通知されます。<a href="https://www.jasso.go.jp/shogakukin/oyakudachi/document/simulation.html" target="_blank" rel="noopener">JASSO 貸与・返還シミュレーション ↗</a></li>
+        </ul>
       </div>
     </details>
   </div>
 
-  <p class="foot">
-    ※ 多子世帯（扶養している子が3人以上）は、所得制限なしで授業料等減免が満額になります。<br>
-    ※ 本試算は<b>目安</b>です。実際の採否は日本学生支援機構（JASSO）・在学校の審査によります。社会保険料の自動計算（会社員前提・協会けんぽ都道府県別料率と標準報酬月額による本人負担。賞与は月割に含む近似。自営の方は詳細判定で実額入力）や各種控除の簡略化により、実際の課税標準額と差が出ることがあります。学業要件（成績・修得単位）は判定に含みません。<br>
+  <div class="foot">
+    <b class="h">目安です</b>
+    <ul>
+      <li>実際の採否は、日本学生支援機構（JASSO）と在学校の審査で決まります。</li>
+      <li>社会保険料や控除を簡略化しているため、実際の額と差が出ることがあります。</li>
+      <li>学業要件（成績・修得単位）は判定に含みません。</li>
+    </ul>
+    <details class="more"><summary>計算の前提</summary>
+      <ul>
+        <li>社会保険料は会社員を前提に自動計算します（協会けんぽの都道府県別料率と標準報酬月額による本人負担。賞与は月割に含む近似）。</li>
+        <li>自営業の方は、詳細判定で社会保険料の実額を入力してください。</li>
+        <li>多子世帯（扶養している子が3人以上）は、所得制限なしで授業料等減免が満額になります。</li>
+      </ul>
+    </details>
     出典：<a href="https://www.jasso.go.jp/shogakukin/about/kyufu/kingaku.html" target="_blank" rel="noopener">JASSO 給付奨学金の支給額 ↗</a>　<a href="https://www.mext.go.jp/kyufu/assets/file/kyufu.pdf" target="_blank" rel="noopener">文科省 授業料等減免・給付額 ↗</a>　<a href="https://www.jasso.go.jp/shogakukin/saiyochu/kyufu/tekikaku_kakei/shienkubun.html" target="_blank" rel="noopener">JASSO 支援区分 ↗</a>
-  </p>
+  </div>
 
   <section class="guide" id="guide">
-    <h2 id="about">このツールで分かること・分からないこと</h2>
+    <p class="guide-head">制度の説明・よくある質問（タップで開きます）</p>
+    <details class="acc"><summary><h2 id="about">このツールで分かること・分からないこと</h2></summary><div class="acc-body">
     <p>このページは、高等教育の修学支援新制度（給付型奨学金と授業料等減免）の<b>支援区分（第Ⅰ〜第Ⅳ区分・多子世帯）</b>を、保護者の年収や家族構成から試算する無料のツールです。高校生・大学生本人と保護者の方のどちらでも使えます。区分が決まると、給付型奨学金の月額の目安、授業料・入学金の減免上限額、さらに貸与型（第一種・第二種）の月額を選んだ場合の返還月額・返還回数・機関保証の保証料の目安まで、同じ画面で確認できます。入力した数値はこの端末内だけで計算し、どこにも送信・保存しません。</p>
     <p>一方で、このツールが判定しないものもあります。学力基準（1年次は高校の評定平均値3.5以上、入試成績が上位2分の1以上、または学修計画書で学修意欲が確認できることなど）、資産基準の実際の審査、在学採用で実際に採用されるかどうか、採用後に毎年行われる適格認定（学業・家計の年次審査）の結果、家計急変採用の可否、大学独自の奨学金や自治体の給付制度は対象外です。学力基準の詳細は<a href="https://www.mext.go.jp/kyufu/university/index.html" target="_blank" rel="noopener">文部科学省「大学生等の皆さんへ」↗</a>にまとまっています。</p>
     <p>試算結果は目安です。実際の支援区分は、申込時に提出するマイナンバーで取得した住民税情報をもとに日本学生支援機構（JASSO）が判定し、授業料等減免は在学する大学等が決定します。家計基準の正式な説明は<a href="https://www.jasso.go.jp/shogakukin/about/kyufu/kakei/index.html" target="_blank" rel="noopener">JASSO「給付奨学金の家計基準」↗</a>をご覧ください。</p>
 
-    <h2 id="seido">高等教育の修学支援新制度の対象者と仕組み（給付型奨学金＋授業料等減免）</h2>
+    </div></details>
+    <details class="acc"><summary><h2 id="seido">高等教育の修学支援新制度の対象者と仕組み（給付型奨学金＋授業料等減免）</h2></summary><div class="acc-body">
     <p>高等教育の修学支援新制度は、令和2年4月に始まった国の制度で、<b>授業料・入学金の減額または免除</b>と、<b>返還不要の給付型奨学金</b>の2本立てで、大学・短期大学・高等専門学校（4・5年）・専門学校に通う学生を支えます。授業料等減免は在籍する学校が行い、給付型奨学金は日本学生支援機構（JASSO）が毎月本人の口座に振り込みます。制度の全体像は<a href="https://www.mext.go.jp/a_menu/koutou/hutankeigen/index.htm" target="_blank" rel="noopener">文部科学省「高等教育の修学支援新制度」↗</a>と<a href="https://www.mext.go.jp/kyufu/outline/index.html" target="_blank" rel="noopener">特設ページ「制度の概要」↗</a>にあります。</p>
     <p>対象になるのは、国や自治体が一定の要件を満たすと確認した学校（確認大学等）です。文部科学省の特設ページによると、大学・短大は96％、高専は98％、専門学校は80％の学校が対象になっています。進学先が対象校かどうかは<a href="https://www.mext.go.jp/kyufu/support/index.html" target="_blank" rel="noopener">文部科学省「支援対象校一覧」↗</a>で検索できます。</p>
     <p>対象となる世帯は、当初は住民税非課税世帯とそれに準ずる世帯（第Ⅰ〜第Ⅲ区分）でした。令和6年度からは、世帯年収約600万円（目安）までの中間層のうち、扶養する子が3人以上の多子世帯と私立の理工農系学部等に通う学生に対象が拡大され（第Ⅳ区分）、令和7年度からは多子世帯の学生について所得制限なく授業料・入学金が一定額まで減免されるようになりました。この経緯は上記の文部科学省ページに記載があります。</p>
 
-    <h2 id="kubun">年収の目安と支援区分（第Ⅰ〜第Ⅳ区分）</h2>
+    </div></details>
+    <details class="acc"><summary><h2 id="kubun">年収の目安と支援区分（第Ⅰ〜第Ⅳ区分）</h2></summary><div class="acc-body">
     <p>支援区分は年収そのものではなく、<b>「支給額算定基準額」</b>で決まります。支給額算定基準額は、住民税の課税標準額×6％から市町村民税の調整控除額と調整額を引いた額（100円未満切り捨て）で、本人と生計維持者（原則として父母）の合計で判定します。政令指定都市に住民税を納めている場合は、調整控除額と調整額に4分の3を掛けて計算します。ふるさと納税や住宅ローン控除などの税額控除は判定に影響しません。計算式は<a href="https://www.jasso.go.jp/shogakukin/about/kyufu/kakei/yoyaku.html" target="_blank" rel="noopener">JASSO「進学前（予約採用）の給付奨学金の家計基準」↗</a>に記載されています。</p>
     <p>区分の境目は、同じJASSOのページでは次のとおりです。第Ⅰ区分（JASSOの表記では第1区分）は本人と生計維持者の市町村民税所得割が非課税（支給額算定基準額の合計が100円未満）、第Ⅱ区分は100円以上25,600円未満、第Ⅲ区分は25,600円以上51,300円未満、第Ⅳ区分は51,300円以上154,500円未満です。ただし第Ⅳ区分は、多子世帯に属するか、私立の理工農系学科等に在籍する場合に限って支援があり、どちらにも当たらない場合は支援を受けられません（<a href="https://www.jasso.go.jp/shogakukin/about/kyufu/kakei/daiyonkubun.html" target="_blank" rel="noopener">JASSO「第4区分」↗</a>）。154,500円以上でも多子世帯であれば「多子世帯」区分として授業料等減免の対象になります。</p>
     <p>年収の目安として、JASSOは家族構成別の表を公表しています。2027年度進学予定者の予約採用（給与所得者の世帯・年間の総収入）では、本人と親1人の2人世帯で第Ⅰ区分が207万円、第Ⅱ区分が298万円、第Ⅲ区分が373万円、第Ⅳ区分が630万円まで。本人・親1人（給与）・もう1人の親（無収入）・中学生の4人世帯では、それぞれ271万円・303万円・378万円・635万円までが目安です。進学後に申し込む在学採用では、令和7年度の税制改正を受けて令和8年度（二次）から目安が変わり、同じ4人構成（高校生1人）で295万円・395万円・461万円・698万円となっています（<a href="https://www.jasso.go.jp/shogakukin/about/kyufu/kakei/zaigaku.html" target="_blank" rel="noopener">JASSO「進学後（在学採用）の給付奨学金の家計基準」↗</a>）。いずれも目安であり、世帯構成、障がい者の有無、社会保険料の支払状況などで、目安を上回っても対象になる場合、下回っても対象外になる場合があります。このツールは年収から課税標準額を推定して支給額算定基準額を求め、上の境目に当てはめています。</p>
 
-    <h2 id="kingaku">給付額と授業料等減免の上限</h2>
+    </div></details>
+    <details class="acc"><summary><h2 id="kingaku">給付額と授業料等減免の上限</h2></summary><div class="acc-body">
     <p>給付型奨学金の月額は、支援区分、学校の設置者（国公立・私立）、通学形態（自宅・自宅外）で決まります。第Ⅰ区分の大学・短大・専門学校では、国公立で自宅通学29,200円・自宅外通学66,700円、私立で自宅通学38,300円・自宅外通学75,800円が毎月振り込まれます。第Ⅱ区分は満額の3分の2、第Ⅲ区分は3分の1、第Ⅳ区分（多子世帯に限る）は4分の1です。高等専門学校（4年生以上）は別の月額表があり、生活保護世帯や児童養護施設等から通学する場合はカッコ内の特例額が適用されます。金額表は<a href="https://www.jasso.go.jp/shogakukin/about/kyufu/kingaku.html" target="_blank" rel="noopener">JASSO「給付奨学金の支給額」↗</a>にあります。</p>
     <p>授業料等減免の上限（年額）は、第Ⅰ区分と多子世帯で満額、第Ⅱ〜第Ⅳ区分では給付型奨学金と同じ割合（3分の2・3分の1・4分の1）に縮みます。満額の上限は、大学が国公立で入学金28万円・授業料54万円、私立で入学金26万円・授業料70万円。短期大学は国公立17万円・39万円、私立25万円・62万円。高等専門学校は国公立8万円・23万円、私立13万円・70万円。専門学校は国公立7万円・17万円、私立16万円・59万円です（<a href="https://www.jasso.go.jp/shogakukin/about/kyufu/kakei/r7tashikakudai/index.html" target="_blank" rel="noopener">JASSO「多子世帯支援について」↗</a>、<a href="https://www.mext.go.jp/kyufu/outline/index.html" target="_blank" rel="noopener">文部科学省「制度の概要」↗</a>）。実際の授業料が上限より低ければ、その実額までの減免になります。</p>
     <p>給付型奨学金を受けながら第一種奨学金（無利子）も借りる場合は、第一種の貸与月額の上限が下がります（併給調整）。第二種奨学金（有利子）には調整はありません。この点も上記のJASSO「給付奨学金の支給額」のページに記載があります。</p>
 
-    <h2 id="tashi">多子世帯の授業料等無償化（令和7年度〜）</h2>
+    </div></details>
+    <details class="acc"><summary><h2 id="tashi">多子世帯の授業料等無償化（令和7年度〜）</h2></summary><div class="acc-body">
     <p>令和7年度から、<b>扶養する子が3人以上の多子世帯</b>に属する学生は、所得制限なく授業料・入学金の減免を受けられるようになりました。ただし「無償」になるのは国が定める上限額（前の章の満額の表）までで、上限を超える学費は自己負担です。給付型奨学金は従来どおり支援区分に応じて支給され、第Ⅳ区分の収入基準を超える世帯は「多子世帯」区分として減免のみを受け、給付型奨学金は支給されません。詳しくは<a href="https://www.jasso.go.jp/shogakukin/about/kyufu/kakei/r7tashikakudai/index.html" target="_blank" rel="noopener">JASSO「多子世帯支援について」↗</a>と<a href="https://www.mext.go.jp/a_menu/koutou/hutankeigen/index.htm" target="_blank" rel="noopener">文部科学省「高等教育の修学支援新制度」↗</a>をご覧ください。</p>
     <p>「多子世帯に属している」かどうかは、申告した生計維持者の扶養親族のうち「子ども」に当たる人数と、生計維持者全員の住民税情報における扶養親族数の合計のうち、<b>小さい方が3以上</b>であること、かつ本人が生計維持者に扶養されていることで判定します。令和8年度の住民税を使う判定からは、年収123万円超160万円以下の学生世代のきょうだい（特定親族）も、別途申告すれば「子ども」に数えられます。生計維持者の扶養から外れた子は数に入らないため、上の子が就職して扶養を離れると3人を割ることがあります。このツールの詳細判定では、「扶養している子の人数」と年齢別の扶養親族3欄の合計の少ない方で判定しています。</p>
     <p>資産にも基準があります。本人と生計維持者の資産合計が5,000万円以上3億円未満の場合、多子世帯の授業料等減免は受けられますが、給付型奨学金の支給額は0円になります。3億円以上は多子世帯の減免も対象外です（<a href="https://www.jasso.go.jp/shogakukin/saiyochu/kyufu/tekikaku_kakei/tsujo/shienkubun.html" target="_blank" rel="noopener">JASSO「2026年10月の支援区分見直し」↗</a>、<a href="https://www.mext.go.jp/kyufu/university/index.html" target="_blank" rel="noopener">文部科学省「大学生等の皆さんへ」↗</a>）。支援区分は毎年10月に前年の住民税情報で見直されるため、扶養する子の数や収入が変わると翌年度の区分も変わります。</p>
 
-    <h2 id="taiyo">貸与型（第一種・第二種）と返還（返済）額の考え方</h2>
+    </div></details>
+    <details class="acc"><summary><h2 id="taiyo">貸与型（第一種・第二種）と返還（返済）額の考え方</h2></summary><div class="acc-body">
     <p>JASSOの貸与型奨学金には、利子の付かない<b>第一種奨学金</b>と、利子の付く<b>第二種奨学金</b>があり、両方を併せて借りることもできます。入学した月に一時金として加算する入学時特別増額貸与奨学金（有利子）は、日本政策金融公庫の「国の教育ローン」に申し込んで利用できなかった世帯が対象で、入学前に受け取れるものではありません（<a href="https://www.jasso.go.jp/shogakukin/about/taiyo/index.html" target="_blank" rel="noopener">JASSO「貸与奨学金（返済必要）」↗</a>、<a href="https://www.jasso.go.jp/shogakukin/about/taiyo/nyuzo/index.html" target="_blank" rel="noopener">JASSO「入学時特別増額貸与奨学金」↗</a>）。</p>
     <p>第一種の月額は学校種・設置者・通学形態で選択肢が決まります。大学では国公立の自宅通学が2万円・3万円・4万5千円、自宅外通学が最高5万1千円、私立の自宅通学が最高5万4千円、自宅外通学が最高6万4千円です（<a href="https://www.jasso.go.jp/shogakukin/about/taiyo/taiyo_1shu/kingaku/2018ikou.html" target="_blank" rel="noopener">JASSO「第一種奨学金の貸与月額」↗</a>）。第二種の月額は大学・短大・専門学校で2万円から12万円まで1万円刻みで選べます（<a href="https://www.jasso.go.jp/shogakukin/about/taiyo/taiyo_2shu/kingaku.html" target="_blank" rel="noopener">JASSO「第二種奨学金の貸与月額」↗</a>）。</p>
     <p>第二種の利率は貸与が終わる月に決まり、在学中は利子が付きません。申込時に「利率固定方式」（貸与終了時の利率が返還完了まで一定）か「利率見直し方式」（おおむね5年ごとに見直し）を選び、どちらも年3.0％が上限です。令和8年4月に貸与が終了した人の基本月額の利率は、固定方式2.722％、見直し方式1.874％でした（<a href="https://www.jasso.go.jp/shogakukin/about/taiyo/taiyo_2shu/riritsu_santei.html" target="_blank" rel="noopener">JASSO「第二種奨学金の利子と利率の算定方法」↗</a>）。このツールの貸与型の試算では、利率を入力欄で変えて返還額の違いを確かめられます。</p>
     <p>返還の方式は、毎月一定額を返す<b>定額返還方式</b>と、前年の所得に応じて月額が毎年変わる<b>所得連動返還方式</b>（平成29年4月以降に採用された第一種のみ・機関保証が必須）の2つです。定額返還の返還期間は貸与総額で決まり、貸与総額を「割賦金の基礎額」で割った年数（小数点以下切り捨て）に12を掛けた回数で返します。たとえば月3万円を48か月借りた総額144万円は、基礎額11万円で割って13年＝156回、月額9,230円です。所得連動返還は、前年の課税総所得から子1人につき33万円を控除した額の9％を12で割った額が月額で、最低2,000円です（<a href="https://www.jasso.go.jp/shogakukin/henkan/houhou/henkan_hoshiki/henkan_kikan/index.html" target="_blank" rel="noopener">JASSO「返還期間と割賦金」↗</a>、<a href="https://www.jasso.go.jp/shogakukin/henkan/houhou/henkan_hoshiki/shotokurendo/santei.html" target="_blank" rel="noopener">JASSO「返還月額の算出」↗</a>）。返還方式の一覧は<a href="https://www.jasso.go.jp/shogakukin/henkan/houhou/henkan_hoshiki/index.html" target="_blank" rel="noopener">JASSO「返還方式について」↗</a>にあります。</p>
     <p>保証は、保証機関（公益財団法人日本国際教育支援協会）が連帯保証する<b>機関保証</b>と、連帯保証人・保証人を自分で立てる<b>人的保証</b>のどちらかを申込時に選びます。機関保証では毎月の奨学金から保証料が差し引かれ、連帯保証人は不要です。所得連動返還方式を選ぶ場合は機関保証のみです（<a href="https://www.jasso.go.jp/shogakukin/about/taiyo/taiyo_1shu/hosho/sentaku.html" target="_blank" rel="noopener">JASSO「第一種奨学金の保証制度の選択」↗</a>）。このツールで機関保証を選ぶと、保証料を差し引いた手取りの振込額の目安を表示します。</p>
 
-    <h2 id="nyuryoku">年収の入れ方（給与・自営業・年金・2人の生計維持者）</h2>
+    </div></details>
+    <details class="acc"><summary><h2 id="nyuryoku">年収の入れ方（給与・自営業・年金・2人の生計維持者）</h2></summary><div class="acc-body">
     <p>「かんたん判定」は会社員・パートなど給与収入の世帯向けです。保護者の給与収入には、源泉徴収票の「支払金額」にあたる額面（税金や社会保険料を引く前の年収）を入れます。配偶者にも給与があれば2つ目の欄に入れ、いない場合や収入がない場合は空欄にすると配偶者控除を自動で適用します。社会保険料は、選んだ都道府県の協会けんぽ料率と厚生年金・雇用保険の本人負担分で自動計算し、給与所得控除・基礎控除・扶養控除を差し引いて課税標準額を推定します。</p>
     <p>自営業・個人事業主、年金収入、不動産収入などがある世帯は「詳細判定」を使います。給与欄のほかに「くわしい入力」を開くと、年金収入、その他の所得、課税証明書の課税標準額をそのまま入れる欄があります。JASSOの目安表も、給与所得者以外の世帯は「年間の所得金額」（収入から必要経費を引いた額）で示しており、本人と親1人の2人世帯では第Ⅰ区分が所得135万円、第Ⅳ区分が439万円までが目安です（<a href="https://www.jasso.go.jp/shogakukin/about/kyufu/kakei/yoyaku.html" target="_blank" rel="noopener">JASSO「進学前（予約採用）の給付奨学金の家計基準」↗</a>）。確定申告書か課税証明書が手元にあれば、課税標準額を直接入れるのがいちばん正確です。</p>
     <p>年収を入れるのは<b>生計維持者</b>です。JASSOの制度では、本人の学費や生活費を負担する人を生計維持者といい、父母がいる場合は原則として父母2人です。死別、離婚で別生計になっている、父または母が生死不明や意識不明などの場合は1人になり、父母と死別して祖父母やおじ・おばの支援を受けている場合はその人が生計維持者になります。離婚だけでは1人と認められないこともあります。詳しい事例は<a href="https://www.jasso.go.jp/shogakukin/about/kyufu/kakei/seikei_izisha.html" target="_blank" rel="noopener">JASSO「生計維持者について」↗</a>にあります。ひとり親（母子家庭・父子家庭）など生計維持者が1人の場合は、詳細判定で「ひとり親など生計維持者が1人のみ」にチェックを入れると1人分の入力欄になります。</p>
     <p>進学する本人の収入（アルバイトなど）がある場合、本人の支給額算定基準額も生計維持者と合算されます。詳細判定の「進学する本人に収入がある場合」を開いて本人の給与年収を入れてください。年収110万円以下なら、課税標準額が0円になるため空欄と同じ結果になります。</p>
 
-    <h2 id="faq">よくある質問</h2>
+    </div></details>
+    <details class="acc"><summary><h2 id="faq">よくある質問</h2></summary><div class="acc-body">
     <div class="faq" id="faq-list">
-      <div class="faq-item">
-        <h3>給付型奨学金は親の年収がいくらまで対象になりますか？</h3>
+      <details class="acc faq-item">
+        <summary><h3>給付型奨学金は親の年収がいくらまで対象になりますか？</h3></summary><div class="acc-body">
         <p class="faq-a">年収の上限が一律に決まっているわけではなく、本人と生計維持者の住民税の課税標準額から計算する「支給額算定基準額」で第Ⅰ〜第Ⅳ区分が決まります。日本学生支援機構（JASSO）が公表している2027年度進学予定者（予約採用・給与所得者）の目安では、本人と親1人の2人世帯で第Ⅰ区分（満額）が年収207万円、第Ⅱ区分が298万円、第Ⅲ区分が373万円、第Ⅳ区分が630万円まで。親1人が給与・もう1人が無収入・中学生1人の4人世帯では271万円・303万円・378万円・635万円までが目安です。第Ⅳ区分は多子世帯か私立理工農系の学生に限られます。世帯構成や社会保険料の支払状況で基準額は変わるため、目安を超えていても対象になることがあります。</p>
         <p class="faq-src">出典: <a href="https://www.jasso.go.jp/shogakukin/about/kyufu/kakei/yoyaku.html" target="_blank" rel="noopener">JASSO 予約採用の家計基準 ↗</a>　<a href="https://www.jasso.go.jp/shogakukin/about/kyufu/kakei/zaigaku.html" target="_blank" rel="noopener">JASSO 在学採用の家計基準 ↗</a></p>
-      </div>
-      <div class="faq-item">
-        <h3>多子世帯（子ども3人以上）なら年収に関係なく授業料が無償になりますか？</h3>
+      </div></details>
+      <details class="acc faq-item">
+        <summary><h3>多子世帯（子ども3人以上）なら年収に関係なく授業料が無償になりますか？</h3></summary><div class="acc-body">
         <p class="faq-a">令和7年度から、生計維持者が扶養する子が3人以上の多子世帯に属する学生は、所得制限なく授業料・入学金の減免を受けられます。ただし完全な無償ではなく、国が定める上限額までの減免です。上限は大学の場合、国公立で入学金28万円・授業料54万円、私立で入学金26万円・授業料70万円（年額）で、これを超える学費は自己負担になります。給付型奨学金は従来どおり支援区分に応じて支給され、第Ⅳ区分の収入基準を超える世帯は減免のみで給付はありません。資産が5,000万円以上3億円未満の場合は減免のみ、3億円以上は減免も対象外です。子の数は住民税の扶養親族で数えるため、上の子が就職して扶養を外れると多子世帯でなくなることがあります。</p>
         <p class="faq-src">出典: <a href="https://www.jasso.go.jp/shogakukin/about/kyufu/kakei/r7tashikakudai/index.html" target="_blank" rel="noopener">JASSO 多子世帯支援について ↗</a>　<a href="https://www.mext.go.jp/a_menu/koutou/hutankeigen/index.htm" target="_blank" rel="noopener">文部科学省 高等教育の修学支援新制度 ↗</a></p>
-      </div>
-      <div class="faq-item">
-        <h3>第一種（無利子）と第二種（有利子）は何が違い、どちらを選ぶべきですか？</h3>
+      </div></details>
+      <details class="acc faq-item">
+        <summary><h3>第一種（無利子）と第二種（有利子）は何が違い、どちらを選ぶべきですか？</h3></summary><div class="acc-body">
         <p class="faq-a">第一種奨学金は利子が付かず、月額は学校種・設置者・通学形態ごとの選択肢から選びます（大学なら国公立自宅で最高45,000円、私立自宅外で最高64,000円）。給付型奨学金と併用すると月額の上限が下がります（併給調整）。第二種奨学金は有利子で、月額は2万円から12万円まで1万円刻みで選べ、利率は貸与終了時に決まり年3.0％が上限、在学中は利子が付きません。令和8年4月に貸与が終わった人の利率は固定方式2.722％・見直し方式1.874％でした。どちらを選ぶかは世帯の状況によりますが、第一種の基準を満たすなら利子の付かない第一種を優先し、不足分を第二種で補う併用貸与もできます。借りすぎを防ぐため、卒業後の返還月額をこのツールで先に確かめることをおすすめします。</p>
         <p class="faq-src">出典: <a href="https://www.jasso.go.jp/shogakukin/about/taiyo/taiyo_1shu/kingaku/2018ikou.html" target="_blank" rel="noopener">JASSO 第一種奨学金の貸与月額 ↗</a>　<a href="https://www.jasso.go.jp/shogakukin/about/taiyo/taiyo_2shu/riritsu_santei.html" target="_blank" rel="noopener">JASSO 第二種奨学金の利子と利率の算定方法 ↗</a>　<a href="https://www.jasso.go.jp/shogakukin/about/kyufu/kingaku.html" target="_blank" rel="noopener">JASSO 給付奨学金の支給額（併給調整）↗</a></p>
-      </div>
-      <div class="faq-item">
-        <h3>返還（返済）はいつから始まり、月いくらですか？</h3>
+      </div></details>
+      <details class="acc faq-item">
+        <summary><h3>返還（返済）はいつから始まり、月いくらですか？</h3></summary><div class="acc-body">
         <p class="faq-a">返還は、貸与が終わった月の翌月から数えて7か月目の27日に始まります。3月に卒業して貸与が終われば、初回の口座振替は10月27日です。定額返還方式の返還回数は貸与総額で決まり、JASSOの返還例では、第一種で月3万円を48か月借りた総額144万円は156回（13年）・月額9,230円、第二種で月5万円を48か月借りた総額240万円は年利0.5％で180回（15年）・月額13,874円、月10万円を48か月借りた総額480万円は年利3.0％で240回（20年）・月額26,914円（返還総額6,459,510円）です。第一種で所得連動返還方式を選ぶと、前年の課税総所得から子1人につき33万円を引いた額の9％を12で割った額が月額になり、年収300万円・子なしで約8,600円、最低月額は2,000円です。</p>
         <p class="faq-src">出典: <a href="https://www.jasso.go.jp/shogakukin/henkan/houhou/henkan_hoshiki/kappu/index.html" target="_blank" rel="noopener">JASSO 定額返還方式（返還開始月）↗</a>　<a href="https://www.jasso.go.jp/shogakukin/henkan/houhou/henkan_hoshiki/kappu/sample/daigaku.html" target="_blank" rel="noopener">JASSO 大学・返還例 ↗</a>　<a href="https://www.jasso.go.jp/shogakukin/henkan/houhou/henkan_hoshiki/shotokurendo/santei.html" target="_blank" rel="noopener">JASSO 返還月額の算出（所得連動）↗</a></p>
-      </div>
-      <div class="faq-item">
-        <h3>自営業（個人事業主）の場合、年収にはどの数字を入れればいいですか？ 奨学金は国民健康保険や住民税の「所得」に入りますか？</h3>
+      </div></details>
+      <details class="acc faq-item">
+        <summary><h3>自営業（個人事業主）の場合、年収にはどの数字を入れればいいですか？ 奨学金は国民健康保険や住民税の「所得」に入りますか？</h3></summary><div class="acc-body">
         <p class="faq-a">自営業・個人事業主の方は「詳細判定」を使い、確定申告書の所得金額（収入から必要経費を引いた額）か、課税証明書の課税標準額をそのまま入力してください。「かんたん判定」は給与収入を前提に社会保険料や給与所得控除を自動計算するため、事業収入を入れると結果がずれます。JASSOの目安表も、給与所得者以外の世帯は年間の所得金額で示しており、本人と親1人の2人世帯では第Ⅰ区分が所得135万円、第Ⅳ区分が439万円までが目安です。また、受け取った奨学金については、学資に充てるために給付される金品は所得税法上の非課税所得とされており（所得税法9条1項15号）、給付型奨学金は本人の所得には含まれません。貸与型奨学金は借入れなので、そもそも所得ではありません。住民税や国民健康保険料の計算でも、非課税所得は所得に含めないのが原則です。個別の扱いはお住まいの市区町村にご確認ください。</p>
         <p class="faq-src">出典: <a href="https://www.jasso.go.jp/shogakukin/about/kyufu/kakei/yoyaku.html" target="_blank" rel="noopener">JASSO 予約採用の家計基準（給与所得者以外の目安）↗</a>　<a href="https://www.jasso.go.jp/shogakukin/about/kyufu/kakei/seikei_izisha.html" target="_blank" rel="noopener">JASSO 生計維持者について ↗</a>　<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2011.htm" target="_blank" rel="noopener">国税庁 タックスアンサー No.2011 課税される所得と非課税所得 ↗</a></p>
-      </div>
-      <div class="faq-item">
-        <h3>親の年収が1,000万円でも奨学金は借りられますか？</h3>
+      </div></details>
+      <details class="acc faq-item">
+        <summary><h3>親の年収が1,000万円でも奨学金は借りられますか？</h3></summary><div class="acc-body">
         <p class="faq-a">貸与型（返還が必要な奨学金）なら借りられる可能性があります。返還不要の給付型奨学金は、日本学生支援機構（JASSO）の目安で第Ⅳ区分の上限が本人と親1人の2人世帯で年収630万円まで、親1人が給与・もう1人が無収入・中学生1人の4人世帯で635万円まで（世帯構成によって変わります）のため、年収1,000万円では原則として対象外です。一方、貸与型の家計基準は給付型より高く、JASSOが公表している2027年度進学予定者の予約採用の目安（給与所得者の世帯）では、本人と親1人の2人世帯で第一種（無利子）が761万円、第二種（有利子）が1,166万円まで、親2人（うち1人は給与300万円）と中学生の4人世帯では第一種803万円、第二種1,250万円までが目安です。年収1,000万円の世帯でも第二種は目安の範囲に入り、第一種は世帯構成によります。正式な判定は年収ではなく貸与額算定基準額（課税標準額×6％から調整控除額・多子控除・ひとり親控除などを引いた額）で行い、第二種は381,500円以下、第一種は189,400円以下、併用貸与は164,600円以下が基準です。</p>
         <p class="faq-src">出典: <a href="https://www.jasso.go.jp/shogakukin/about/taiyo/taiyo_2shu/kakei/yoyaku.html" target="_blank" rel="noopener">JASSO 進学前（予約採用）の第二種奨学金の家計基準 ↗</a>　<a href="https://www.jasso.go.jp/shogakukin/about/kyufu/kakei/yoyaku.html" target="_blank" rel="noopener">JASSO 進学前（予約採用）の給付奨学金の家計基準 ↗</a></p>
-      </div>
-      <div class="faq-item">
-        <h3>奨学金を400万円借りると、月いくら・何年で返しますか？</h3>
+      </div></details>
+      <details class="acc faq-item">
+        <summary><h3>奨学金を400万円借りると、月いくら・何年で返しますか？</h3></summary><div class="acc-body">
         <p class="faq-a">貸与総額400万円は、JASSOの返還回数表では「340万円超」に当たり、総額の20分の1（20万円）を割賦金の基礎額として返還期間は20年（240回）になります。このツールの試算（JASSOの返還回数表に基づく）では、第一種（無利子）なら月額16,666円で、総返還額は借りた400万円のままです。第二種（有利子）は利率で変わり、令和8年4月に貸与が終わった人の固定方式の利率2.722％なら月額約21,853円・総返還額約524万円、上限の3.0％なら月額約22,429円・総返還額約538万円です（元利均等と据置期間の利息を含む概算）。比較のため、JASSOの返還例（大学）では月10万円を48か月借りた480万円を年利3.0％で返す場合が240回・月額26,914円・返還総額6,459,510円で、このツールで同じ条件を試算しても月額26,914円になります。200万円なら返還期間は14年（168回）で、第一種は月額11,904円、第二種は利率2.722％で月額約14,489円です。</p>
         <p class="faq-src">出典: このツールの試算（JASSOの返還回数表に基づく）　<a href="https://www.jasso.go.jp/shogakukin/henkan/houhou/henkan_hoshiki/henkan_kikan/index.html" target="_blank" rel="noopener">JASSO 返還期間と割賦金 ↗</a>　<a href="https://www.jasso.go.jp/shogakukin/henkan/houhou/henkan_hoshiki/kappu/sample/daigaku.html" target="_blank" rel="noopener">JASSO 大学・返還例 ↗</a>　<a href="https://www.jasso.go.jp/shogakukin/about/taiyo/taiyo_2shu/riritsu_santei.html" target="_blank" rel="noopener">JASSO 第二種奨学金の利子と利率の算定方法 ↗</a></p>
-      </div>
+      </div></details>
     </div>
 
-    <h2 id="sources">出典・更新日</h2>
+    </div></details>
+    <details class="acc"><summary><h2 id="sources">出典・更新日</h2></summary><div class="acc-body">
     <p>このページの制度値は、令和8年度の基準として次の一次資料から引いています。金額や基準は年度途中でも改定されることがあるため、申込前に必ず原文をご確認ください。</p>
     <ul class="src-list">
       <li><a href="https://www.jasso.go.jp/shogakukin/about/kyufu/kakei/index.html" target="_blank" rel="noopener">JASSO 給付奨学金の家計基準 ↗</a>（<a href="https://www.jasso.go.jp/shogakukin/about/kyufu/kakei/yoyaku.html" target="_blank" rel="noopener">予約採用 ↗</a>／<a href="https://www.jasso.go.jp/shogakukin/about/kyufu/kakei/zaigaku.html" target="_blank" rel="noopener">在学採用 ↗</a>／<a href="https://www.jasso.go.jp/shogakukin/about/kyufu/kakei/daiyonkubun.html" target="_blank" rel="noopener">第4区分 ↗</a>／<a href="https://www.jasso.go.jp/shogakukin/about/kyufu/kakei/seikei_izisha.html" target="_blank" rel="noopener">生計維持者について ↗</a>）</li>
@@ -342,7 +377,8 @@
       <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2011.htm" target="_blank" rel="noopener">国税庁 タックスアンサー No.2011 課税される所得と非課税所得 ↗</a></li>
     </ul>
     <p class="updated">計算基準：令和8年度（2026年度）。本文の最終更新：2026年10月21日。</p>
-  </section>
+
+    </div></details>  </section>
 
   <footer class="op-foot">
     <p>運営：Civic Rule Lab（Civic Systems）｜ <a href="https://seido-keisan.jp/about/">運営者情報・免責</a></p>
@@ -3139,9 +3175,12 @@ function render(){
   if(isKosen13()){
     $('result').classList.add('has-result');
     $('result').innerHTML=`<div class="kubun">給付型は対象外（高専 本科1〜3年生）</div>
-      <div class="notes" style="margin-top:10px">給付奨学金・授業料等減免（修学支援新制度）は、高専では<b>本科4年生から</b>の対象です（申込みは3年生の進級時からできます）。</div>
-      <div class="notes" style="margin-top:6px">本科1〜3年の授業料には別制度「<b>高等学校等就学支援金</b>」があります。2026年度からは収入にかかわらず国公立高専の年間授業料234,600円が全額支援されます（私立は支援上限あり）。授業料以外の教育費には「高校生等奨学給付金」（世帯収入の目安あり）があります。いずれも学校の窓口にご確認ください。</div>
-      <div class="notes" style="margin-top:6px">貸与型の<b>第一種奨学金（無利子）は1〜3年生も利用できます</b>。下のカードで試算できます（第二種・入学時特別増額は4年生から）。</div>`;
+      <ul class="pts">
+        <li>給付奨学金・授業料等減免は、高専では<b>本科4年生から</b>の対象です（申込みは3年生の進級時から）。</li>
+        <li>本科1〜3年の授業料には、別制度「<b>高等学校等就学支援金</b>」があります。2026年度からは収入にかかわらず、国公立高専の年間授業料234,600円が全額支援されます（私立は上限あり）。</li>
+        <li>授業料以外の教育費には「高校生等奨学給付金」があります（世帯収入の目安あり）。学校の窓口にご確認ください。</li>
+        <li>貸与型の<b>第一種奨学金（無利子）は1〜3年生も利用できます</b>。下のカードで試算できます（第二種・入学時特別増額は4年生から）。</li>
+      </ul>`;
     renderLoan(null, childrenCount);
     return;
   }
@@ -3151,7 +3190,7 @@ function render(){
   const isTsushin=r.grantIsAnnual;
   const grantLine = (r.kubunCode && r.category!=='riko') ? (isTsushin? `${yen(r.grantMonthly)} <span class="sr">／年</span>` : `${yen(r.grantMonthly)} <span class="sr">／月</span>`)
                   : (r.category==='riko' ? '0円（理工農系は給付なし）' : '0円');
-  // 対象外の見出しは短くし、理由は下の注記（outOfRangeNote）に任せる。制度値の outOfRangeLabel は「支給額算定基準額が…」で始まり、
+  // 対象外の見出しは短くし、理由は下の箇条書き（outOfRangePoints）に任せる。制度値の outOfRangeLabel は「支給額算定基準額が…」で始まり、
   // 受け取る額の話に読めるため（2026-12-11 オーナー指摘）。
   const kubunHead = r.category==='out' ? '対象外（給付・減免なし）' : r.kubun;
   // 資産2値[B3]: {grant,reduction}
@@ -3180,39 +3219,48 @@ function render(){
     rnotes.push('課税標準額を直接入力した場合、合計所得金額が分からないため、市町村民税の所得割が非課税かどうかを判定できません（課税として計算しています）。課税証明書で所得割が「非課税」となっている生計維持者は、その方の分の基準額が0円になり、表示より支援が多い区分になることがあります。');
   if(r.reductionEstimated) rnotes.push('授業料の減免上限は暫定値です。');
   if(r.category==='riko') rnotes.push('私立理工農系の減免は「文系との授業料差額に着目した額」。授業料＝私立上限×割合（大学1/3・短大/専門1/4）で算出。<b>入学金の理工農別の扱いは公式に明文がなく要確認</b>です。');
-  const estNote = rnotes.length ? `<div class="notes" style="margin-top:6px">※ ${rnotes.join(' ')}確定額は在学校・JASSOにご確認ください。</div>` : '';
+  if(rnotes.length) rnotes.push('確定額は在学校・JASSOにご確認ください。');
   // かんたんモードの課税域は扶養控除を反映しない簡略化のため、実際より1区分厳しめに出る帯がある
   //（JASSOシミュレーター実測で確認済み・README 11-5）。非課税（基準0円）は正確なので出さない。
-  const simpleNote = (MODE==='simple' && r.kijungaku>0)
-    ? `<div class="notes" style="margin-top:6px">※ かんたんモードは扶養控除などを反映しないため、実際は<b style="color:var(--ink)">これより支援が多い区分</b>になる場合があります。より正確に知りたいときは<a href="javascript:void(0)" data-goto="exact" onclick="setMode('exact')" style="color:var(--accent);font-weight:700">くわしい入力</a>で世帯の扶養を入力してください。</div>`
-    : '';
+  // 2026-12-13 表示の整理: 最重要（区分・受け取れる額・減免上限）だけを常に出し、注意は箇条書き、根拠は折りたたむ。
+  const pts=[];
+  const inRange = !!(r.kubunCode||r.isTashiSetai);
+  if(!inRange) outOfRangePoints(r.kijungaku).forEach(t=>pts.push(t));
+  if(MODE==='simple' && r.kijungaku>0)
+    pts.push(`かんたん判定は扶養控除などを反映しません。実際は<b>これより支援が多い区分</b>になる場合があります。→ <a href="javascript:void(0)" data-goto="exact" onclick="setMode('exact')" style="color:var(--accent);font-weight:700">くわしい入力</a>`);
+  rnotes.forEach(t=>pts.push(t));
+  const ptsHtml = pts.length ? `<ul class="pts">${pts.map(t=>`<li>${t}</li>`).join('')}</ul>` : '';
   const spWarns=spouseDeductionWarnings();
   const spWarnHtml = spWarns.length ? `<div class="notes" style="margin-top:10px;border:1px solid #e6b800;background:#fff8e1;border-radius:8px;padding:10px 12px;color:var(--ink)">⚠️ ${spWarns.join('<br>')}</div>` : '';
   $('result').classList.add('has-result');
+  const _moreOpen = !!(($('result').querySelector('details.more')||{}).open); // 開いていた「根拠」は再計算後も開いたままにする
   $('result').innerHTML=`${spWarnHtml}
     <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
       <div class="kubun">${kubunHead}</div><div>${tashi} ${rikoPill} ${asset}</div></div>
     <div class="statrow" style="margin-top:12px;grid-template-columns:1fr">
       <div class="stat"><div class="k">受け取れる給付型奨学金（${isTsushin?'年額':'月額'}）${r.ratioLabel&&r.category!=='riko'?`（${r.ratioLabel}）`:''}</div><div class="v">${grantLine}</div></div></div>
     ${redNote}
-    <div class="notes" style="margin-top:8px">判定に使う数字（支給額算定基準額）：<b>${yen(r.kijungaku)}</b>　※受け取る額ではありません。小さいほど支援が多くなります。</div>
-    ${estNote}${simpleNote}
-    <div class="notes" style="margin-top:12px${(r.kubunCode||r.isTashiSetai)?'':';color:var(--ink)'}">
-      ${ (r.kubunCode||r.isTashiSetai)
-        ? '基準額 ＝ 課税標準額×6% −（市町村民税調整控除＋調整額）を生計維持者合算し100円未満切捨て。市町村民税所得割が非課税なら基準額0円＝第Ⅰ区分。年収からは住民税エンジンで課税標準を推計。'
-        : outOfRangeNote(r.kijungaku)}
-    </div>`;
+    ${ptsHtml}
+    <details class="more"${_moreOpen?' open':''}><summary>判定の根拠を見る</summary>
+      <ul class="pts sub" style="margin-top:4px">
+        <li>判定に使う数字（支給額算定基準額）：<b>${yen(r.kijungaku)}</b>。受け取る額ではありません。小さいほど支援が多くなります。</li>
+        <li>基準額 ＝ 課税標準額×6% −（市町村民税調整控除＋調整額）。生計維持者の分を合算し、100円未満は切り捨てます。</li>
+        <li>市町村民税の所得割が非課税なら、基準額は0円（第Ⅰ区分）です。</li>
+        <li>年収からは、住民税の計算で課税標準額を推計しています。</li>
+      </ul>
+    </details>`;
 }
 // 対象外のときの注記（2026-10-08・kokuho-core TASKS X173-12）。旧版は基準額にかかわらず「上限（154,500円）以上のため」と
 // 書いており、基準額 51,300〜154,499 円で多子でも私立理工農系でもない世帯（例 年収400万＝基準額79,000円）に誤った理由を出していた。
 // 境目の値は SPEC（shogakukin-2026.json の shienKubun）から取る。
-function outOfRangeNote(kijungaku){
+function outOfRangePoints(kijungaku){
   const ks=SPEC.grant.shienKubun;
   const lim3=ks.find(k=>k.kubun==='3').kijungakuLt, lim4=ks.find(k=>k.kubun==='4').kijungakuLt;
   const y=n=>n.toLocaleString('ja-JP')+'円';
-  const tashi='多子世帯（扶養する子3人以上）は所得制限なく授業料等減免が満額です（上の「扶養している子の人数」をご確認ください）。';
-  if(kijungaku>=lim4) return `基準額が上限（${y(lim4)}）以上のため原則 給付・減免の対象外です。`+tashi;
-  return `基準額が第Ⅲ区分の上限（${y(lim3)}）以上のため、第Ⅰ〜第Ⅲ区分の対象外です。第Ⅳ区分（基準額${y(lim4)}未満）は多子世帯と私立理工農系に限られます。`+tashi;
+  const tashi='子3人以上の多子世帯は、所得制限なく授業料等減免が満額です（「扶養している子の人数」をご確認ください）。';
+  if(kijungaku>=lim4) return [`判定に使う数字（基準額）が上限（${y(lim4)}）以上のため、原則 給付・減免の対象外です。`, tashi];
+  return [`判定に使う数字（基準額）が第Ⅲ区分の上限（${y(lim3)}）以上のため、第Ⅰ〜第Ⅲ区分の対象外です。`,
+          `第Ⅳ区分（基準額${y(lim4)}未満）は、多子世帯と私立理工農系に限られます。`, tashi];
 }
 /* ===== 貸与型（第一種・第二種）UI =====
    段階的開示: 給付の結果が出ているときだけカード表示。判定は世帯入力をそのまま流用（追加入力ゼロ）。
@@ -3271,13 +3319,21 @@ function renderLoan(grantR, childrenCount){
     ? `${p(elig.type1.eligible,'第一種（無利子）')}<br><span class="pill">第二種・併用貸与：本科4年生から</span>`
     : `${p(elig.type1.eligible,'第一種（無利子）')}<br>${p(elig.type2.eligible,'第二種（有利子）')}<br>${p(elig.heiyo.eligible,'併用貸与')}`;
   const ruleNote = k13
-    ? '第一種≦189,400円（1〜3年生も大学等と同じ式・閾値）。第二種（有利子）・併用貸与・入学時特別増額は<b>本科4年生から</b>です。1〜3年生の月額には最高月額の家計収入制限はありません。'
-    : '第一種≦189,400円／第二種≦381,500円／併用≦164,600円。最高月額は併用基準を満たす場合のみ選べます。';
+    ? ['基準：第一種≦189,400円（1〜3年生も大学等と同じ式・基準）。','第二種（有利子）・併用貸与・入学時特別増額は<b>本科4年生から</b>です。','1〜3年生の月額には、最高月額の家計収入制限はありません。']
+    : ['基準：第一種≦189,400円／第二種≦381,500円／併用≦164,600円。','最高月額は、併用の基準を満たす場合のみ選べます。'];
+  const _lMoreOpen = !!((judge.querySelector('details.more')||{}).open);
   judge.innerHTML=`<div class="statrow">
       <div class="stat"><div class="k">貸与額算定基準額</div><div class="v">${yen(elig.loanKijungaku)}</div></div>
       <div class="stat"><div class="k">判定（家計基準）</div><div class="v" style="font-size:.9rem;line-height:1.9">
         ${judgeRows}</div></div></div>
-    <div class="notes" style="margin-top:8px">基準額 ＝ 課税標準額×6% − 市町村民税調整控除（給付と違い調整額は引きません）− 多子・ひとり親・私立自宅外の各控除。生計維持者のみ合算（本人は含みません）。${ruleNote}${notes.length?'<br>※ '+notes.join('<br>※ '):''}</div>`;
+    ${notes.length?`<ul class="pts">${notes.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}
+    <details class="more"${_lMoreOpen?' open':''}><summary>判定の根拠を見る</summary>
+      <ul class="pts sub" style="margin-top:4px">
+        <li>基準額 ＝ 課税標準額×6% − 市町村民税調整控除 − 多子・ひとり親・私立自宅外の各控除（給付と違い、調整額は引きません）。</li>
+        <li>生計維持者の分だけを合算します（本人は含みません）。</li>
+        ${ruleNote.map(t=>`<li>${t}</li>`).join('')}
+      </ul>
+    </details>`;
   // 種類・月額の選択肢
   const t1ok = elig.type1.eligible && !(t1a.capped && t1a.zero) && t1a.amounts.length>0;
   const typeOpts=[];
@@ -3501,6 +3557,14 @@ document.addEventListener('focusout',function(e){
     if(t.dataset&&t.dataset.f==='age') normalizeAge(t); else normalizeField(t);
   }
 },true);
+// 説明の節（#kubun など）へ飛んだとき、閉じている折りたたみを開く（Safari は自動で開かない）。
+function openHashTarget(){
+  try{ var id=(location.hash||'').slice(1); if(!id) return; var el=document.getElementById(id); if(!el) return;
+       for(var d=el.closest('details'); d; d=d.parentElement && d.parentElement.closest('details')) d.open=true;
+       if(el.closest('#guide')) el.scrollIntoView(); }catch(_){}
+}
+window.addEventListener('hashchange', openHashTarget);
+openHashTarget();
 // 初期化: リロード/再訪時は URL ハッシュからモード復元（#kuwashii=くわしい）。
 try{ if(/kuwashii/.test(location.hash||'')) setMode('exact'); }catch(_){}
 renderSupporters(); updateSetti(); render();
