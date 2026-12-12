@@ -1,0 +1,8 @@
+# コミットの author / committer として許可するメールアドレス（拡張正規表現・1行1つ・大文字小文字は区別しない）
+# 読む側: .github/workflows/integrity-check.yml の署名監査（CI）。
+# kokuho-core の scripts/git-hooks/allowed-identities.ere と同じ中身にする。
+license@civicrulelab\.jp
+# GitHub の noreply 形式
+@users\.noreply\.github\.com
+# gh pr merge --squash の committer
+^noreply@github\.com$
