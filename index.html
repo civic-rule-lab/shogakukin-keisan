@@ -102,9 +102,10 @@
   .acc[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
   .acc>summary h2,.acc>summary h3{margin:0;padding:0;border:0;font-size:.92rem;font-weight:700;color:var(--ink);letter-spacing:0;line-height:1.5}
   .acc>summary h3{font-size:.88rem}
-  .acc>summary h2{display:flex;align-items:flex-start;gap:8px}
-  .acc>summary h2::before,.guide h2.plain::before{content:"";flex:none;width:5px;height:17px;margin-top:3px;border-radius:3px;background:var(--accent)}
-  .guide h2.plain{display:flex;align-items:flex-start;gap:8px;font-size:.92rem;color:var(--ink);letter-spacing:0;border:0;border-top:1px solid var(--line);margin:0 0 8px;padding:13px 2px 0}
+  /* 印は質問（h3）の頭にだけ付ける。節の見出し（h2）は印なし＝ふつうの折りたたみ（2026-12-13 オーナー指摘） */
+  .acc>summary h3{display:flex;align-items:flex-start;gap:7px}
+  .acc>summary h3::before{content:"Q";flex:none;color:var(--accent);font-weight:800}
+  .guide h2.plain{font-size:.92rem;color:var(--ink);letter-spacing:0;border:0;border-top:1px solid var(--line);margin:0 0 8px;padding:13px 2px 0}
   .acc>.acc-body{padding:2px 2px 12px}
   .guide-head{font-size:1.05rem;font-weight:700;color:var(--accent);margin:0 0 10px}
   .foot ul{margin:4px 0 8px;padding-left:1.15em} .foot li{margin:0 0 3px} .foot b.h{color:var(--ink)}
