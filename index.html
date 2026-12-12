@@ -111,6 +111,9 @@
      入力欄の中のふつうの折りたたみ（下線つきの文字）と見分けられるようにする（2026-12-13 オーナー指摘） */
   .guide-head{font-size:1.05rem;font-weight:700;color:var(--accent);letter-spacing:.03em;margin:0 0 10px;display:flex;align-items:flex-start;gap:7px}
   .guide-head::before{content:"";flex:none;width:5px;height:17px;margin-top:5px;border-radius:3px;background:var(--accent)}
+  /* 「よくある質問」「出典・更新日」の見出しにも同じ緑の縦棒（2026-12-13 オーナー指摘）。ほかの節の見出しは印なし */
+  .guide h2#faq,.guide h2#sources{display:flex;align-items:flex-start;gap:7px}
+  .guide h2#faq::before,.guide h2#sources::before{content:"";flex:none;width:5px;height:17px;margin-top:3px;border-radius:3px;background:var(--accent)}
   .guide-head small{font-weight:400;font-size:.76rem;color:var(--sub);letter-spacing:0}
   .foot ul{margin:4px 0 8px;padding-left:1.15em} .foot li{margin:0 0 3px} .foot b.h{color:var(--ink)}
 </style>
