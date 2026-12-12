@@ -48,6 +48,11 @@
   /* 入力済み・選択済みはロイヤルブルー2px（空欄は薄い青2px）。太さは空欄と同じ。 */
   input[type=text]:not(:placeholder-shown),input[type=number]:not(:placeholder-shown),select{border:2px solid var(--royal)}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  /* 詳細判定: 扶養の人数（見出しと補足を左、人数の選択を右に置いた1行ずつ） */
+  .hh-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+  .hh-row:first-child{border-top:0}
+  .hh-row label{margin:0;flex:1 1 auto}
+  .hh-row select{flex:0 0 84px;width:84px}
   .row{display:flex;align-items:center;gap:8px;margin-top:10px}
   .row input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
   .row label{margin:0;font-weight:600;color:var(--accent)}
@@ -152,15 +157,23 @@
         <span class="hint">（税の調整額が異なります）</span>
       </div>
       <div id="hh-dependents" style="margin-top:12px">
-        <div class="grid2">
-          <div><label for="hh-minor">15歳以下の子（人）<span class="hint" style="display:block;font-weight:400">扶養控除はなし。非課税・多子の判定に使用</span></label>
+        <div class="hh-list">
+          <div class="hh-row"><label for="hh-minor">15歳以下の子<span class="hint" style="display:block;font-weight:400">扶養控除はなし。非課税・多子の判定に使います</span></label>
             <select id="hh-minor" data-step="4a" onchange="render()"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></div>
-          <div><label for="hh-general">16〜18歳・23歳以上の扶養親族（人）<span class="hint" style="display:block;font-weight:400">高3など18歳以下で進学する<b style="color:var(--ink)">本人も含む</b></span></label>
+          <div class="hh-row"><label for="hh-general">16〜18歳・23歳以上の扶養親族<span class="hint" style="display:block;font-weight:400">18歳以下で進学する<b style="color:var(--ink)">本人も含む</b></span></label>
             <select id="hh-general" data-step="4b" onchange="render()"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></div>
-          <div><label for="hh-specific">19〜22歳の子（人）<span class="hint" style="display:block;font-weight:400">大学生など（特定扶養）。19〜22歳なら<b style="color:var(--ink)">本人も含む</b></span></label>
+          <div class="hh-row"><label for="hh-specific">19〜22歳の子<span class="hint" style="display:block;font-weight:400">大学生など。19〜22歳なら<b style="color:var(--ink)">本人も含む</b></span></label>
             <select id="hh-specific" data-step="4c" onchange="render()"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></div>
         </div>
-        <div class="hint" style="margin:6px 0 0">世帯の扶養親族を年齢の欄ごとに入力（1回だけ・進学する本人も含む。年齢は<b style="color:var(--ink)">前年12月31日時点</b>）。税額の控除は<b style="color:var(--ink)">所得の高い方の親</b>に自動で付けて計算します。多子世帯（子3人以上）の判定は「扶養している子の人数」と、この3欄の合計の<b style="color:var(--ink)">少ない方</b>で行います（3欄が未入力のときは申告人数）。</div>
+        <ul class="pts sub" style="margin-top:6px">
+          <li>世帯の扶養親族を、年齢の欄ごとに1回だけ入れます（年齢は<b style="color:var(--ink)">前年12月31日時点</b>）。</li>
+        </ul>
+        <details class="more"><summary>数え方のくわしい説明</summary>
+          <ul class="pts sub">
+            <li>税額の控除は、<b style="color:var(--ink)">所得の高い方の親</b>に自動で付けて計算します。</li>
+            <li>多子世帯（子3人以上）の判定は、「扶養している子の人数」と、この3欄の合計の<b style="color:var(--ink)">少ない方</b>で行います（3欄が未入力のときは申告人数）。</li>
+          </ul>
+        </details>
       </div>
       <div id="supporters"></div>
       <details id="honnin-block" style="margin-top:4px">
@@ -2905,15 +2918,25 @@ function renderSupporters(){
   let html='';
   for(let i=0;i<n;i++){ const v=(window._sup&&window._sup[i])||{};
     html+=`<div class="supporter"><h3>${names[i]}</h3>
-      <label>給与年収（円）<span class="hint">額面。社会保険料は空欄なら都道府県別の料率で自動計算</span></label>
+      <label for="sup${i}-salary">給与年収（円）<span class="hint">額面</span></label>
       <input type="text" inputmode="numeric" id="sup${i}-salary" data-step="${10+i*10+0}" data-i="${i}" data-f="salary" value="${cf(v.salary)}" oninput="render()" onblur="normalizeField(this)" placeholder="例）4,000,000">
-      <label>年齢（任意）</label>
-      <input type="text" inputmode="numeric" id="sup${i}-age" data-step="${10+i*10+1}" data-i="${i}" data-f="age" value="${v.age||''}" oninput="render()" onblur="normalizeAge(this)" placeholder="例）48">
-      <label>社会保険料（円・任意）<span class="hint" style="display:block;font-weight:400">給与天引きの健康保険・厚生年金・雇用保険など（自営は国保・国民年金・介護保険）の年間合計。<b style="color:var(--ink)">所得税・住民税などの税金は入れません。</b>わからなければ空欄でOK（会社員として都道府県別の料率で自動計算します。自営の方は国保・国民年金の実額入力を推奨）。</span></label>
-      <input type="text" inputmode="numeric" id="sup${i}-socialInsurance" data-step="${10+i*10+2}" data-i="${i}" data-f="socialInsurance" value="${cf(v.socialInsurance)}" oninput="render()" onblur="normalizeField(this)" placeholder="空欄=概算">
+      <div class="grid2" style="margin-top:2px;align-items:end">
+        <div><label for="sup${i}-age">年齢（任意）</label>
+          <input type="text" inputmode="numeric" id="sup${i}-age" data-step="${10+i*10+1}" data-i="${i}" data-f="age" value="${v.age||''}" oninput="render()" onblur="normalizeAge(this)" placeholder="例）48"></div>
+        <div><label for="sup${i}-socialInsurance">社会保険料（円・任意）</label>
+          <input type="text" inputmode="numeric" id="sup${i}-socialInsurance" data-step="${10+i*10+2}" data-i="${i}" data-f="socialInsurance" value="${cf(v.socialInsurance)}" oninput="render()" onblur="normalizeField(this)" placeholder="空欄=概算"></div>
+      </div>
+      <div class="hint" style="margin-top:4px">社会保険料は年間の合計。わからなければ空欄でOK（自動で概算）。<b style="color:var(--ink)">税金は入れません。</b></div>
+      <details class="more"><summary>社会保険料に入れるもの</summary>
+        <ul class="pts sub">
+          <li>会社員：給与天引きの健康保険・厚生年金・雇用保険など。</li>
+          <li>自営の方：国保・国民年金・介護保険。実額の入力をおすすめします。</li>
+          <li>空欄のときは、会社員として都道府県別の料率で自動計算します。</li>
+        </ul>
+      </details>
       <div class="hint si-senior" id="sup${i}-siSenior" style="display:none;margin-top:4px;color:#b45309;font-weight:600"></div>
       ${ single ? '' : `<div class="row spouse-row"><input type="checkbox" data-i="${i}" data-f="hasSpouseDeduction" ${v.hasSpouseDeduction?'checked':''} onchange="render()"><label>配偶者控除を受けている（配偶者に収入がほぼない）</label><span class="hint sp-ng" style="display:none;color:#c0392b;font-weight:600">配偶者（もう一方の生計維持者）の${SPOUSE_LIMIT_LABEL}を超えているため、配偶者控除は受けられません</span></div>`}
-      <details>
+      <details class="sup-detail">
         <summary>くわしい入力（年金・その他所得・政令市・調整額・課税標準を直接入力）</summary>
         <div class="grid2" style="margin-top:8px">
           <div><label>公的年金 年収（円）</label>
