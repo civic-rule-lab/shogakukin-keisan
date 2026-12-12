@@ -94,7 +94,7 @@
   .pts{margin:10px 0 0;padding-left:1.15em;font-size:.8rem;color:var(--ink);line-height:1.6}
   .pts li{margin:0 0 4px} .pts.sub{color:var(--sub);font-size:.78rem}
   .more{margin-top:8px} .more>summary{font-size:.8rem;padding:4px 0}
-  .acc{margin:0;border-top:1px solid var(--line)} .acc:last-of-type{border-bottom:1px solid var(--line)}
+  .acc{margin:0;border-top:1px solid var(--line)} #faq-list .acc:last-of-type{border-bottom:1px solid var(--line)}
   .acc>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 2px;text-decoration:none;color:var(--ink)}
   .acc>summary::-webkit-details-marker{display:none}
   /* 開閉の印は下向きの山形（開くと上向き）。＋/− より「下に開く」ことが伝わる（2026-12-13 オーナー指摘） */
@@ -102,6 +102,9 @@
   .acc[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
   .acc>summary h2,.acc>summary h3{margin:0;padding:0;border:0;font-size:.92rem;font-weight:700;color:var(--ink);letter-spacing:0;line-height:1.5}
   .acc>summary h3{font-size:.88rem}
+  .acc>summary h2{display:flex;align-items:flex-start;gap:8px}
+  .acc>summary h2::before,.guide h2.plain::before{content:"";flex:none;width:5px;height:17px;margin-top:3px;border-radius:3px;background:var(--accent)}
+  .guide h2.plain{display:flex;align-items:flex-start;gap:8px;font-size:.92rem;color:var(--ink);letter-spacing:0;border:0;border-top:1px solid var(--line);margin:0 0 8px;padding:13px 2px 0}
   .acc>.acc-body{padding:2px 2px 12px}
   .guide-head{font-size:1.05rem;font-weight:700;color:var(--accent);margin:0 0 10px}
   .foot ul{margin:4px 0 8px;padding-left:1.15em} .foot li{margin:0 0 3px} .foot b.h{color:var(--ink)}
@@ -367,7 +370,7 @@
     </div>
 
     </div></details>
-    <details class="acc"><summary><h2 id="sources">出典・更新日</h2></summary><div class="acc-body">
+    <h2 id="sources" class="plain">出典・更新日</h2>
     <p>このページの制度値は、令和8年度の基準として次の一次資料から引いています。金額や基準は年度途中でも改定されることがあるため、申込前に必ず原文をご確認ください。</p>
     <ul class="src-list">
       <li><a href="https://www.jasso.go.jp/shogakukin/about/kyufu/kakei/index.html" target="_blank" rel="noopener">JASSO 給付奨学金の家計基準 ↗</a>（<a href="https://www.jasso.go.jp/shogakukin/about/kyufu/kakei/yoyaku.html" target="_blank" rel="noopener">予約採用 ↗</a>／<a href="https://www.jasso.go.jp/shogakukin/about/kyufu/kakei/zaigaku.html" target="_blank" rel="noopener">在学採用 ↗</a>／<a href="https://www.jasso.go.jp/shogakukin/about/kyufu/kakei/daiyonkubun.html" target="_blank" rel="noopener">第4区分 ↗</a>／<a href="https://www.jasso.go.jp/shogakukin/about/kyufu/kakei/seikei_izisha.html" target="_blank" rel="noopener">生計維持者について ↗</a>）</li>
@@ -379,7 +382,7 @@
     </ul>
     <p class="updated">計算基準：令和8年度（2026年度）。本文の最終更新：2026年10月21日。</p>
 
-    </div></details>  </section>
+  </section>
 
   <footer class="op-foot">
     <p>運営：Civic Rule Lab（Civic Systems）｜ <a href="https://seido-keisan.jp/about/">運営者情報・免責</a></p>

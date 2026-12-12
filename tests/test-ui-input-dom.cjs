@@ -70,7 +70,9 @@ A('data-step-end の欄が 1 つ', (html.match(/<(?:input|select)[^>]*\sdata-ste
   A('FAQ: 節は開いていて、開いている問いは 1 問目だけ',
     faqDom.getElementById('faq').closest('details').open && items[0].open && items.slice(1).every(it => !it.open)
     && [...faqDom.querySelectorAll('#guide > details.acc')].filter(d => d.open).length === 1);
-  A('説明文: h2 の節 9 つがすべて折りたたみの見出しにある', faqDom.querySelectorAll('#guide > details.acc > summary > h2[id]').length === 9 && faqDom.querySelectorAll('#guide h2').length === 9);
+  A('説明文: h2 は 9 つ。出典以外の 8 節は折りたたみの見出しにあり、出典は折りたたまない',
+    faqDom.querySelectorAll('#guide > details.acc > summary > h2[id]').length === 8 && faqDom.querySelectorAll('#guide h2').length === 9
+    && !faqDom.getElementById('sources').closest('details') && faqDom.querySelectorAll('#guide > ul.src-list').length === 1);
 }
 
 const dom = new JSDOM(html, { runScripts: 'dangerously', pretendToBeVisual: true, url: 'http://localhost/' });
