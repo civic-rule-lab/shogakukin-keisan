@@ -97,8 +97,9 @@
   .acc{margin:0;border-top:1px solid var(--line)} .acc:last-of-type{border-bottom:1px solid var(--line)}
   .acc>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 2px;text-decoration:none;color:var(--ink)}
   .acc>summary::-webkit-details-marker{display:none}
-  .acc>summary::after{content:"＋";color:var(--accent);font-weight:700;flex:none}
-  .acc[open]>summary::after{content:"−"}
+  /* 開閉の印は下向きの山形（開くと上向き）。＋/− より「下に開く」ことが伝わる（2026-12-13 オーナー指摘） */
+  .acc>summary::after{content:"";flex:none;width:9px;height:9px;margin:0 6px 4px 4px;border-right:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);transform:rotate(45deg);transition:transform .15s}
+  .acc[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
   .acc>summary h2,.acc>summary h3{margin:0;padding:0;border:0;font-size:.92rem;font-weight:700;color:var(--ink);letter-spacing:0;line-height:1.5}
   .acc>summary h3{font-size:.88rem}
   .acc>.acc-body{padding:2px 2px 12px}
